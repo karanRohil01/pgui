@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Ghar PG | Premium Student Living Hisar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            /* Theme: Royal Blue & Warm Orange */
+            --primary: #2563eb;      
+            --primary-dark: #1e40af;
+            --accent: #f97316;       
+            --dark: #0f172a;
+            --text-gray: #64748b;
+            --bg-light: #eff6ff;
+            --white: #ffffff;
+            
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+            --radius: 20px;
+            --nav-height: 70px;
+        }
+
+        /* ================= RESET & BASE ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafafa;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        .handwriting { font-family: 'Caveat', cursive; color: var(--accent); font-size: 1.6rem; }
+
+        /* ================= UTILITY ================= */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 60px 0; }
+        
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 10px; }
+        .section-header p { color: var(--text-gray); max-width: 600px; margin: 0 auto; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 50px; font-weight: 600;
+            border: none; cursor: pointer; transition: 0.3s;
+            white-space: nowrap;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--primary-dark); }
+
+        /* ================= RESPONSIVE NAVBAR ================= */
+        nav {
+            position: fixed; top: 0; width: 100%; height: var(--nav-height);
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); z-index: 1002; }
+        
+        /* Desktop Links */
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Mobile Hamburger */
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; z-index: 1002; color: var(--dark); }
+
+        /* Mobile Menu Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 0; right: -100%;
+                width: 75%; height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 20px;
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; }
+            
+            /* Overlay */
+            .overlay {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+                transition: 0.3s; z-index: 1001;
+            }
+            .overlay.active { opacity: 1; pointer-events: all; }
+        }
+
+        /* ================= HERO (FIXED LAYOUT) ================= */
+        .hero {
+            padding-top: calc(var(--nav-height) + 40px);
+            padding-bottom: 60px;
+            min-height: auto; /* Allow content to dictate height on mobile */
+            background: linear-gradient(to right, #eff6ff, #ffffff);
+            overflow: hidden;
+        }
+
+        /* Desktop: 2 Columns */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        /* The Mosaic Image Layout Container */
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Retain ratio */
+            gap: 15px;
+            height: 500px; /* Fixed height for desktop */
+            width: 100%;
+        }
+
+        .hero-img-1 { 
+            border-radius: 20px 0 0 20px; 
+            overflow: hidden; 
+            height: 100%;
+        }
+        
+        .hero-img-2 { 
+            border-radius: 0 20px 20px 0; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px;
+            height: 100%;
+        }
+
+        .hero-img-2 img {
+            height: 50%; /* Each small image takes half height */
+        }
+
+        /* Mobile Hero Adjustments */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr; /* Stack text and images */
+                gap: 50px;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 20px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem; /* Slightly smaller on tablet */
+            }
+
+            .hero-text p, .hero-text .handwriting {
+                margin-left: auto; margin-right: auto; /* Center align text blocks */
+            }
+
+            .hero-text div[style*="display: flex"] {
+                justify-content: center; /* Center buttons */
+            }
+
+            /* Maintain Image Layout but shrink height */
+            .hero-images {
+                height: 400px; /* Shorter on tablet */
+                max-width: 600px; /* Limit width so it doesn't look stretched */
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-images {
+                height: 300px; /* Shorter on mobile */
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* ================= OWNERS SECTION ================= */
+        .owners-card {
+            background: white; border-radius: 30px;
+            box-shadow: var(--shadow-lg); overflow: hidden;
+            display: grid; grid-template-columns: 1fr 1.5fr;
+            margin-bottom: 30px;
+        }
+        @media(max-width: 768px) { 
+            .owners-card { grid-template-columns: 1fr; } 
+            .owner-img { height: 300px; }
+            .owner-info { padding: 30px; }
+        }
+
+        .owner-img { position: relative; }
+        .owner-info { padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .quote-icon { font-size: 3rem; color: #e2e8f0; margin-bottom: 20px; }
+
+        /* ================= GALLERY GRID (RESPONSIVE) ================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+        }
+        .g-item { border-radius: 15px; overflow: hidden; position: relative; cursor: pointer; }
+        .g-item img { transition: 0.5s; }
+        .g-item:hover img { transform: scale(1.1); }
+        
+        .g-1 { grid-column: span 2; grid-row: span 2; } 
+        .g-2 { grid-column: span 1; grid-row: span 1; }
+        .g-3 { grid-column: span 1; grid-row: span 1; }
+        .g-4 { grid-column: span 2; grid-row: span 1; }
+
+        /* Tablet Gallery */
+        @media(max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: 250px 250px 250px;
+            }
+            .g-1 { grid-column: span 2; grid-row: span 1; } /* Full width top */
+            .g-2 { grid-column: span 1; grid-row: span 1; }
+            .g-3 { grid-column: span 1; grid-row: span 1; }
+            .g-4 { grid-column: span 2; grid-row: span 1; } /* Full width bottom */
+        }
+        
+        /* Mobile Gallery */
+        @media(max-width: 480px) {
+            .gallery-grid {
+                display: flex; flex-direction: column; gap: 15px;
+            }
+            .g-item { height: 200px; width: 100%; }
+        }
+
+        /* ================= ROOMS ================= */
+        .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .room-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; }
+        .room-card:hover { transform: translateY(-10px); }
+        .room-img-box { height: 220px; position: relative; }
+        .price-badge { position: absolute; bottom: 15px; right: 15px; background: white; padding: 5px 15px; border-radius: 20px; font-weight: 700; color: var(--primary); }
+
+        /* ================= CONTACT ================= */
+        .contact-box { background: var(--dark); border-radius: 30px; color: white; padding: 40px; text-align: center; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
+        .c-item i { font-size: 2rem; color: var(--accent); margin-bottom: 15px; }
+
+        /* ================= ANIMATION ================= */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Floating WA */
+        .wa-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 999; }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <a href="https://wa.me/919876543210" class="wa-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Apna<span style="color: var(--accent);">Ghar</span></div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#owners" onclick="toggleMenu()">Owners</a>
+                <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+                <a href="#rooms" onclick="toggleMenu()">Rooms</a>
+                <a href="#contact" class="btn btn-primary" onclick="toggleMenu()">Call Now</a>
+            </div>
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <span class="handwriting">Welcome to Hisar's Best</span>
+                <h1>A Safe Home, Not Just a <span style="color: var(--primary);">Hostel.</span></h1>
+                <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-gray);">Managed personally by the Sharma Family. We provide home-cooked food, strict security, and a disciplined environment for students.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="#contact" class="btn btn-primary">Book a Visit</a>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: 700;">4.9/5</div>
+                        <div style="font-size: 0.8rem; color: var(--text-gray);">Google Reviews</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-images reveal">
+                <div class="hero-img-1">
+                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Room">
+                </div>
+                <div class="hero-img-2">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Study">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Food">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="owners" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="handwriting">Your Guardians in Hisar</span>
+                <h2>Meet The Owners</h2>
+            </div>
+            <div class="owners-card reveal">
+                <div class="owner-img">
+                    <img src="https://plus.unsplash.com/premium_photo-1664303357307-f7607d15f5e3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8b2xkJTIwaW5kaWFuJTIwY291cGxlfGVufDB8fDB8fHww" alt="Owners">
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white;">
+                        <h4 style="font-size: 1.2rem;">Mr. & Mrs. Sharma</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Managing Since 2010</p>
+                    </div>
+                </div>
+                <div class="owner-info">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--primary);">"We treat every student like our own child."</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">
+                        "When we started Apna Ghar PG in Model Town, our goal was simple: parents shouldn't worry about their child's food or safety. We live on the ground floor, so we are available 24/7."
+                    </p>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> Personally supervised kitchen hygiene.</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> No entry for outsiders/strangers.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Life at Apna Ghar</h2>
+                <p>Clean rooms, tasty food, and happy vibes.</p>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="g-item g-1">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bedroom">
+                </div>
+                <div class="g-item g-2">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Study Desk">
+                </div>
+                <div class="g-item g-3">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Healthy Food">
+                </div>
+                <div class="g-item g-4">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Balcony/Terrace">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Accommodation Options</h2>
+            </div>
+            <div class="rooms-grid">
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="https://images.unsplash.com/flagged/photo-1556438758-8d49568ce18e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2luZ2xlJTIwcm9vbXxlbnwwfHwwfHx8MA%3D%3D" alt="Single Room">
+                        <div class="price-badge">₹8,000</div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <h3>Single Room</h3>
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Attached Washroom + AC</p>
+                    </div>
+                </div>
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Double Sharing">
+                        <div class="price-badge">₹6,500</div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <h3>Double Sharing</h3>
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Cooler/AC + Balcony</p>
+                    </div>
+                </div>
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Triple Sharing">
+                        <div class="price-badge">₹5,000</div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <h3>Triple Sharing</h3>
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Budget Friendly + Common Area</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="contact-box reveal">
+                <h2>Book a Visit Today</h2>
+                <p>Call us directly. No brokers, no middle-men.</p>
+                <div class="contact-grid">
+                    <div class="c-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Address</h4>
+                        <p>H.No 123, Sector 14,<br>Hisar, Haryana</p>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <h4>Direct Owner</h4>
+                        <p>+91 98765 43210</p>
+                        <p>(Mr. Sharma)</p>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Meal Times</h4>
+                        <p>Breakfast: 8am - 10am<br>Dinner: 8pm - 9:30pm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; color: var(--text-gray); font-size: 0.9rem;">
+        &copy; 2024 Apna Ghar PG Hisar. Managed by Sharma Family.
+    </footer>
+
+    <script>
+        // Mobile Menu Logic
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            const overlay = document.getElementById('overlay');
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
